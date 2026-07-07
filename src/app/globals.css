@@ -2,25 +2,55 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #14181f;
+
+  --brand-primary: #5511f8;
+  --brand-primary-dark: #4409cc;
+  --brand-ink: #14181f;
+  --brand-body: #4b5565;
+  --brand-muted: #6b7280;
+  --brand-line: #e5e7eb;
+  --brand-surface: #f7f7fb;
+  --brand-surface-alt: #f2f0fe;
+  --brand-tint-blue: #eef4fc;
+  --brand-tint-rose: #fdf1f5;
+  --brand-dark: #1c1240;
+  --brand-dark-alt: #150c30;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-dark: var(--brand-primary-dark);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-body: var(--brand-body);
+  --color-brand-muted: var(--brand-muted);
+  --color-brand-line: var(--brand-line);
+  --color-brand-surface: var(--brand-surface);
+  --color-brand-surface-alt: var(--brand-surface-alt);
+  --color-brand-tint-blue: var(--brand-tint-blue);
+  --color-brand-tint-rose: var(--brand-tint-rose);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-dark-alt: var(--brand-dark-alt);
+  --font-sans: var(--font-manrope);
+  --font-heading: var(--font-jakarta);
+  --font-serif: var(--font-serif);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+.container-hapi {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .container-hapi {
+    padding-inline: 2rem;
+  }
 }
