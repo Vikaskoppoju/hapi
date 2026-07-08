@@ -1,75 +1,132 @@
-const journals = [
-  { title: "Advance Materials for Environmental Sustainability", abbr: "AMES" },
-  { title: "Biobased Materials And Biocomposite", abbr: "BMB" },
-  { title: "Composites and Sensors", abbr: "CS" },
-  { title: "Current Trends in Plant Physiology", abbr: "CTPP" },
-  { title: "Medicinal And Aromatic Plant Research", abbr: "MARP" },
-  { title: "Novel Materials", abbr: "NM" },
-  { title: "Plant, Microbe And Sustainability", abbr: "PMS" },
-  { title: "Plantation Technology", abbr: "PT" },
-  { title: "Computer Applications and Systems", abbr: "CAS" },
-  { title: "Biomedical Innovation and Discovery", abbr: "BID" },
-  { title: "Sustainable Materials And Manufacturing", abbr: "SMM" },
-  { title: "Social Sciences and Human Future", abbr: "SSHF" },
-  { title: "Solution And Surface Science", abbr: "SSS" },
-  { title: "Biopharmaceutics and Pharmacotherapy", abbr: "BAP" },
-];
+import Reveal from "@/components/Reveal";
 
-const colors = [
-  "bg-brand-primary",
-  "bg-brand-ink",
-  "bg-brand-primary-dark",
+const featured = [
+  {
+    title: "Advance Materials for Environmental Sustainability",
+    abbr: "AMES",
+    field: "Materials Science",
+    image:
+      "https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    title: "Current Trends in Plant Physiology",
+    abbr: "CTPP",
+    field: "Plant Sciences",
+    image:
+      "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    title: "Computer Applications and Systems",
+    abbr: "CAS",
+    field: "Computing",
+    image:
+      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    title: "Biomedical Innovation and Discovery",
+    abbr: "BID",
+    field: "Medicine",
+    image:
+      "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    title: "Social Sciences and Human Future",
+    abbr: "SSHF",
+    field: "Social Sciences",
+    image:
+      "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    title: "Sustainable Materials And Manufacturing",
+    abbr: "SMM",
+    field: "Manufacturing",
+    image:
+      "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=80",
+  },
 ];
 
 export default function Publications() {
   return (
-    <section id="publications" className="border-b border-brand-line bg-brand-tint-rose py-20 md:py-28">
-      <div className="container-hapi">
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-brand-primary">
-              Featured Journals
-            </p>
-            <h2 className="font-serif text-3xl text-brand-ink md:text-4xl">
-              Our Publications
-            </h2>
-            <p className="mt-3 max-w-xl text-brand-body">
-              14 multidisciplinary, open-access journals spanning materials
-              science, plant sciences, computing, and the social sciences.
-            </p>
-          </div>
-          <a
-            href="/journals"
-            className="rounded-md border border-brand-line px-5 py-2.5 text-sm font-semibold text-brand-ink transition-colors hover:border-brand-primary hover:text-brand-primary"
-          >
-            View All Journals →
-          </a>
-        </div>
+    <section id="publications" className="relative overflow-hidden bg-brand-surface py-24 md:py-32">
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-brand-surface-alt blur-3xl" />
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {journals.map((journal, i) => (
-            <article
-              key={journal.abbr}
-              className="flex items-start gap-4 rounded-xl border border-brand-line bg-white p-5 transition-shadow hover:shadow-lg"
+      <div className="container-hapi relative">
+        <Reveal>
+          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-xl">
+              <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-brand-primary">
+                Featured Journals
+              </p>
+              <h2 className="font-serif text-4xl leading-tight tracking-tight text-brand-ink md:text-5xl">
+                Our Publications
+              </h2>
+              <p className="mt-5 text-lg text-brand-body">
+                14 multidisciplinary, open-access journals spanning materials
+                science, plant sciences, computing, and the social sciences.
+              </p>
+            </div>
+            <a
+              href="/journals"
+              className="group inline-flex items-center gap-2 rounded-full border border-brand-ink/15 bg-white px-6 py-3 text-sm font-semibold text-brand-ink transition-all duration-300 hover:border-brand-primary hover:text-brand-primary hover:shadow-lg"
             >
-              <div
-                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-lg font-heading text-xs font-bold text-white ${colors[i % colors.length]}`}
+              View All Journals
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                className="transition-transform duration-300 group-hover:translate-x-1"
               >
-                {journal.abbr}
-              </div>
-              <div className="min-w-0">
-                <h3 className="font-heading text-sm font-bold leading-snug text-brand-ink">
-                  {journal.title}
-                </h3>
-                <a
-                  href="#"
-                  className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand-primary hover:text-brand-primary-dark"
-                >
-                  View Journal
-                  <span aria-hidden>→</span>
-                </a>
-              </div>
-            </article>
+                <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </Reveal>
+
+        <div className="mt-16 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          {featured.map((journal, i) => (
+            <Reveal key={journal.abbr} delay={(i % 3) * 120} variant="scale">
+              <a
+                href="/journals"
+                className="card-lift group flex h-full flex-col overflow-hidden rounded-3xl border border-brand-line/70 bg-white"
+              >
+                <div className="img-zoom relative h-44">
+                  <img
+                    src={journal.image}
+                    alt={journal.title}
+                    className="h-full w-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/50 via-transparent to-transparent" />
+                  <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-brand-primary backdrop-blur">
+                    {journal.field}
+                  </span>
+                  <span className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-xl bg-brand-primary font-heading text-[11px] font-bold text-white shadow-lg">
+                    {journal.abbr}
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col p-7">
+                  <h3 className="font-heading text-lg font-bold leading-snug tracking-tight text-brand-ink">
+                    {journal.title}
+                  </h3>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-primary">
+                    View Journal
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      className="transition-transform duration-300 group-hover:translate-x-1"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                </div>
+              </a>
+            </Reveal>
           ))}
         </div>
       </div>

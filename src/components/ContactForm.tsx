@@ -11,7 +11,7 @@ export default function ContactForm() {
         e.preventDefault();
         setSubmitted(true);
       }}
-      className="rounded-2xl border border-brand-line bg-white p-8"
+      className="rounded-3xl border border-brand-line/70 bg-white p-8 shadow-[0_16px_48px_rgba(20,24,31,0.06)] md:p-10"
     >
       {submitted ? (
         <div className="py-10 text-center">
@@ -78,7 +78,7 @@ export default function ContactForm() {
 
           <button
             type="submit"
-            className="mt-6 w-full rounded-md bg-brand-primary px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-primary-dark sm:w-auto"
+            className="mt-7 w-full rounded-full bg-brand-primary px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-primary/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-primary-dark sm:w-auto"
           >
             Send Message
           </button>

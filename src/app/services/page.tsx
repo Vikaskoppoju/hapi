@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
+import PageHero from "@/components/PageHero";
 import ServicesDetail from "@/components/ServicesDetail";
 import { Cta, Footer } from "@/components/CtaFooter";
 
@@ -14,22 +15,15 @@ export default function ServicesPage() {
     <>
       <Navbar />
       <main className="flex-1">
-        <section className="border-b border-brand-line bg-gradient-to-b from-brand-surface to-white py-16 md:py-20">
-          <div className="container-hapi text-center">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-brand-primary">
-              Our Services
-            </p>
-            <h1 className="font-serif text-4xl text-brand-ink md:text-5xl">
-              Services
-            </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-brand-body md:text-lg">
-              Hikmah Academia Publishing Institute offers comprehensive
-              academic publishing and scholarly support services designed to
-              empower researchers, authors, and institutions worldwide.
-            </p>
-          </div>
-        </section>
-
+        <PageHero
+          eyebrow="Our Services"
+          title="Services"
+          description="Hikmah Academia Publishing Institute offers comprehensive academic publishing and scholarly support services designed to empower researchers, authors, and institutions worldwide."
+          image="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=80"
+          imageAlt="Team collaborating around a table with laptops and notes"
+          accent="teal"
+          chip={{ value: "6", label: "Specialist Services" }}
+        />
         <ServicesDetail />
         <Cta />
       </main>

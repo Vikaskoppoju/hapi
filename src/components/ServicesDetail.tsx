@@ -1,3 +1,5 @@
+import Reveal from "@/components/Reveal";
+
 const services = [
   {
     title: "Advanced Bioinformatics & Computational Biology Services",
@@ -45,28 +47,33 @@ const services = [
 
 export default function ServicesDetail() {
   return (
-    <section className="bg-brand-surface py-20 md:py-28">
-      <div className="container-hapi">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => (
-            <article
-              key={service.title}
-              className="flex flex-col overflow-hidden rounded-2xl border border-brand-line bg-white shadow-sm transition-shadow hover:shadow-lg"
-            >
-              <img
-                src={service.image}
-                alt={service.title}
-                className="h-48 w-full object-cover"
-              />
-              <div className="flex flex-1 flex-col p-6">
-                <h2 className="font-heading text-lg font-bold leading-snug text-brand-ink">
-                  {service.title}
-                </h2>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-brand-body">
-                  {service.description}
-                </p>
-              </div>
-            </article>
+    <section className="relative overflow-hidden bg-brand-surface py-24 md:py-32">
+      <div className="pointer-events-none absolute -left-40 top-40 h-[400px] w-[400px] rounded-full bg-brand-tint-blue blur-3xl" />
+      <div className="pointer-events-none absolute -right-40 bottom-40 h-[400px] w-[400px] rounded-full bg-brand-tint-rose blur-3xl" />
+
+      <div className="container-hapi relative">
+        <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((service, i) => (
+            <Reveal key={service.title} delay={(i % 3) * 140} variant="scale">
+              <article className="card-lift group flex h-full flex-col overflow-hidden rounded-3xl border border-brand-line/70 bg-white">
+                <div className="img-zoom relative h-52">
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    className="h-full w-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                </div>
+                <div className="flex flex-1 flex-col p-7">
+                  <h2 className="font-heading text-lg font-bold leading-snug tracking-tight text-brand-ink">
+                    {service.title}
+                  </h2>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-brand-body">
+                    {service.description}
+                  </p>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>

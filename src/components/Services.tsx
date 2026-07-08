@@ -1,77 +1,108 @@
+import Reveal from "@/components/Reveal";
+
 const services = [
   {
     title: "Bioinformatics & Computational Biology",
     description:
-      "Advanced bioinformatics and computational biology services supporting data-driven research across the life sciences.",
-    icon: <><circle cx="12" cy="12" r="9" /><path d="M8 12h8M12 8v8" strokeLinecap="round" /></>,
+      "Cutting-edge computational solutions for genomics, transcriptomics, and proteomics research.",
+    image:
+      "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80",
   },
   {
     title: "Editing & Translating",
     description:
       "English editing, educational, and translating services to bring manuscripts to publication-ready standard.",
-    icon: <path d="M12 20l-7 2 2-7L18.5 3.5a2.1 2.1 0 013 3L10 18l-2 2z" strokeLinecap="round" strokeLinejoin="round" />,
+    image:
+      "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80",
   },
   {
     title: "Conferences & Symposia",
     description:
-      "Academic conferences, symposia, and research events that connect scholars and showcase emerging work.",
-    icon: <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18M8 2v4M16 2v4" strokeLinecap="round" /></>,
+      "Academic conferences, symposia, and research events connecting scholars worldwide.",
+    image:
+      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80",
   },
   {
     title: "Career Counselling",
     description:
-      "Career counselling and professional development services tailored to researchers and academics.",
-    icon: <><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6" strokeLinecap="round" /></>,
+      "Guiding students, researchers, and professionals toward meaningful academic pathways.",
+    image:
+      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80",
   },
   {
     title: "Author Coaching & Writing Support",
     description:
-      "One-on-one coaching and writing support to help authors develop and strengthen their manuscripts.",
-    icon: <path d="M4 19.5A2.5 2.5 0 016.5 17H20 M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" strokeLinecap="round" strokeLinejoin="round" />,
+      "Support for writers, researchers, and scholars at every stage of the publication journey.",
+    image:
+      "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80",
   },
   {
     title: "Career Strategy & Growth",
     description:
-      "Career strategy and professional growth services to guide researchers through their academic journey.",
-    icon: <path d="M3 17l6-6 4 4 8-8M21 7v6h-6" strokeLinecap="round" strokeLinejoin="round" />,
+      "Helping individuals and organizations navigate academic and professional growth with clarity.",
+    image:
+      "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80",
   },
 ];
 
 export default function Services() {
   return (
-    <section id="services" className="border-b border-brand-line bg-brand-surface-alt py-20 md:py-28">
+    <section id="services" className="bg-white py-24 md:py-32">
       <div className="container-hapi">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-brand-primary">
-            Our Services
-          </p>
-          <h2 className="font-serif text-3xl text-brand-ink md:text-4xl">
-            Everything Rigorous Scholarship Requires
-          </h2>
-          <p className="mt-4 text-brand-body">
-            Beyond publishing, we support the full academic journey — from
-            research and writing to career growth.
-          </p>
-        </div>
+        <Reveal>
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-brand-primary">
+              Our Services
+            </p>
+            <h2 className="font-serif text-4xl leading-tight tracking-tight text-brand-ink md:text-5xl">
+              Everything Rigorous Scholarship Requires
+            </h2>
+            <p className="mt-5 text-lg text-brand-body">
+              Beyond publishing, we support the full academic journey — from
+              research and writing to career growth.
+            </p>
+          </div>
+        </Reveal>
 
-        <div className="mt-14 grid gap-px overflow-hidden rounded-xl border border-brand-line bg-brand-line sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => (
-            <div
-              key={service.title}
-              className="group bg-white p-8 transition-colors hover:bg-brand-surface-alt/60"
-            >
-              <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-md bg-brand-surface-alt text-brand-primary transition-colors group-hover:bg-brand-primary group-hover:text-white">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                  {service.icon}
-                </svg>
-              </div>
-              <h3 className="font-heading text-lg font-bold text-brand-ink">
-                {service.title}
-              </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-brand-body">
-                {service.description}
-              </p>
-            </div>
+        <div className="mt-16 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((service, i) => (
+            <Reveal key={service.title} delay={(i % 3) * 120}>
+              <a
+                href="/services"
+                className="card-lift group flex h-full flex-col overflow-hidden rounded-3xl border border-brand-line/70 bg-white"
+              >
+                <div className="img-zoom relative h-52">
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    className="h-full w-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                </div>
+                <div className="flex flex-1 flex-col p-7">
+                  <h3 className="font-heading text-lg font-bold tracking-tight text-brand-ink">
+                    {service.title}
+                  </h3>
+                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-brand-body">
+                    {service.description}
+                  </p>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-primary">
+                    Learn more
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      className="transition-transform duration-300 group-hover:translate-x-1"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                </div>
+              </a>
+            </Reveal>
           ))}
         </div>
       </div>

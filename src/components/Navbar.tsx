@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
 const links = [
@@ -13,22 +13,33 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 bg-white">
+    <header className="sticky top-0 z-50">
       {/* Utility bar */}
-      <div className="hidden border-b border-brand-line bg-brand-ink text-white md:block">
+      <div className="hidden bg-brand-dark-alt text-white md:block">
         <div className="container-hapi flex h-9 items-center justify-between text-xs">
-          <div className="flex items-center gap-5 text-white/70">
-            <span>UAE &middot; Malaysia &middot; UK &middot; Saudi Arabia &middot; India</span>
-          </div>
+          <span className="text-white/60">
+            UAE &middot; Malaysia &middot; UK &middot; Saudi Arabia &middot; India
+          </span>
           <div className="flex items-center gap-5">
-            <a href="mailto:info@hapiacademia.com" className="text-white/70 hover:text-white">
+            <a
+              href="mailto:info@hapiacademia.com"
+              className="text-white/60 transition-colors hover:text-white"
+            >
               info@hapiacademia.com
             </a>
             <a
-              href="/#contact"
-              className="rounded-sm border border-white/25 px-3 py-1 font-medium text-white hover:bg-white/10"
+              href="/contact"
+              className="rounded-full border border-white/20 px-3.5 py-1 font-medium text-white/90 transition-colors hover:border-white/50 hover:text-white"
             >
               Sign In
             </a>
@@ -36,29 +47,35 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Main nav */}
-      <div className="border-b border-brand-line">
-        <nav className="container-hapi flex h-20 items-center justify-between gap-6">
-          <Link href="/" className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-md bg-brand-primary font-heading text-base font-bold text-white">
+      {/* Main nav — glass */}
+      <div
+        className={`border-b transition-all duration-500 ${
+          scrolled
+            ? "border-brand-line/80 bg-white/80 shadow-[0_8px_32px_rgba(20,24,31,0.06)] backdrop-blur-xl"
+            : "border-transparent bg-white/60 backdrop-blur-md"
+        }`}
+      >
+        <nav className="container-hapi flex h-[72px] items-center justify-between gap-6">
+          <Link href="/" className="group flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-primary to-brand-primary-dark font-heading text-base font-bold text-white shadow-lg shadow-brand-primary/25 transition-transform duration-500 group-hover:scale-105">
               H
             </span>
             <span className="leading-tight">
-              <span className="block font-heading text-base font-bold text-brand-ink">
+              <span className="block font-heading text-base font-bold tracking-tight text-brand-ink">
                 Hikmah Academia
               </span>
-              <span className="block text-[11px] font-medium uppercase tracking-wider text-brand-muted">
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-muted">
                 Publishing Institute
               </span>
             </span>
           </Link>
 
-          <ul className="hidden items-center gap-8 lg:flex">
+          <ul className="hidden items-center gap-1 lg:flex">
             {links.map((link) => (
               <li key={link.label}>
                 <a
                   href={link.href}
-                  className="text-sm font-semibold text-brand-body transition-colors hover:text-brand-primary"
+                  className="rounded-full px-4 py-2 text-sm font-semibold text-brand-body transition-colors duration-300 hover:bg-brand-surface-alt hover:text-brand-primary"
                 >
                   {link.label}
                 </a>
@@ -67,24 +84,15 @@ export default function Navbar() {
           </ul>
 
           <div className="flex items-center gap-3">
-            <button
-              aria-label="Search"
-              className="hidden h-10 w-10 items-center justify-center rounded-md border border-brand-line text-brand-body transition-colors hover:border-brand-primary hover:text-brand-primary sm:flex"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="11" cy="11" r="7" />
-                <path d="M21 21l-4.3-4.3" strokeLinecap="round" />
-              </svg>
-            </button>
             <a
-              href="/#contact"
-              className="hidden rounded-md bg-brand-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-primary-dark lg:inline-block"
+              href="/contact"
+              className="hidden rounded-full bg-brand-primary px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-primary/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-primary-dark hover:shadow-xl hover:shadow-brand-primary/30 lg:inline-block"
             >
               Submit Manuscript
             </a>
 
             <button
-              className="lg:hidden"
+              className="rounded-lg p-2 text-brand-ink lg:hidden"
               aria-label="Toggle menu"
               onClick={() => setOpen((v) => !v)}
             >
@@ -101,14 +109,14 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="border-b border-brand-line bg-white px-6 pb-6 lg:hidden">
-          <ul className="flex flex-col gap-4 pt-4">
+        <div className="border-b border-brand-line bg-white/95 px-6 pb-6 backdrop-blur-xl lg:hidden">
+          <ul className="flex flex-col gap-1 pt-4">
             {links.map((link) => (
               <li key={link.label}>
                 <a
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="text-sm font-semibold text-brand-body"
+                  className="block rounded-xl px-4 py-3 text-sm font-semibold text-brand-body transition-colors hover:bg-brand-surface-alt hover:text-brand-primary"
                 >
                   {link.label}
                 </a>
@@ -116,9 +124,9 @@ export default function Navbar() {
             ))}
           </ul>
           <a
-            href="/#contact"
+            href="/contact"
             onClick={() => setOpen(false)}
-            className="mt-5 inline-block w-full rounded-md bg-brand-primary px-6 py-3 text-center text-sm font-semibold text-white"
+            className="mt-4 inline-block w-full rounded-full bg-brand-primary px-6 py-3 text-center text-sm font-semibold text-white"
           >
             Submit Manuscript
           </a>

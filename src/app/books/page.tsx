@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
+import PageHero from "@/components/PageHero";
 import { BooksBenefits, BooksProcess, BooksSubmission } from "@/components/BooksContent";
 import { Footer } from "@/components/CtaFooter";
 
@@ -14,24 +15,15 @@ export default function BooksPage() {
     <>
       <Navbar />
       <main className="flex-1">
-        <section className="border-b border-brand-line bg-gradient-to-b from-brand-surface to-white py-16 md:py-20">
-          <div className="container-hapi text-center">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-brand-primary">
-              Publish a Book With Us
-            </p>
-            <h1 className="font-serif text-4xl text-brand-ink md:text-5xl">
-              Books
-            </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-brand-body md:text-lg">
-              Hikmah Academia publishes high-quality academic and scholarly
-              books that contribute to research, education, and global
-              knowledge dissemination — spanning multidisciplinary fields
-              including science, technology, agriculture, environment, and
-              humanities. Every title undergoes structured editorial review.
-            </p>
-          </div>
-        </section>
-
+        <PageHero
+          eyebrow="Publish a Book With Us"
+          title="Books"
+          description="Hikmah Academia publishes high-quality academic and scholarly books that contribute to research, education, and global knowledge dissemination — spanning science, technology, agriculture, environment, and humanities. Every title undergoes structured editorial review."
+          image="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1400&q=80"
+          imageAlt="Open book resting on a stack of hardcovers"
+          accent="amber"
+          chip={{ value: "4–8 wks", label: "Editorial Response" }}
+        />
         <BooksBenefits />
         <BooksProcess />
         <BooksSubmission />
