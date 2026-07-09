@@ -23,6 +23,7 @@ export default function ServicesPage() {
           imageAlt="Team collaborating around a table with laptops and notes"
           accent="teal"
           chip={{ value: "6", label: "Specialist Services" }}
+          bandQuote="Designed to empower researchers, authors, and institutions worldwide."
         />
         <ServicesDetail />
         <Cta />

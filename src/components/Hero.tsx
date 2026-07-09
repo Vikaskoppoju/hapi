@@ -21,11 +21,10 @@ function StaggerLine({
       {words.split(" ").map((word, i) => (
         <span
           key={`${word}-${i}`}
-          className={`word-in ${wordClassName}`}
+          className={`word-in mr-[0.25em] ${wordClassName}`}
           style={{ "--w": `${startDelay + i * 110}ms` } as React.CSSProperties}
         >
           {word}
-          {" "}
         </span>
       ))}
     </span>

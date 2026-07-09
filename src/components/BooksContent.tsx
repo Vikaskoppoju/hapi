@@ -5,28 +5,34 @@ const benefits = [
     title: "Professional Quality",
     description:
       "Expert editing, cover design, formatting, and printing to ensure your book stands out.",
+    tint: "bg-brand-tint-amber",
+    accent: "text-accent-amber",
   },
   {
     title: "Global Distribution",
     description:
-      "Your book available on major platforms like Amazon, Barnes & Noble, bookstores, libraries, and online retailers worldwide.",
+      "Available on Amazon, Barnes & Noble, bookstores, libraries, and online retailers worldwide.",
+    tint: "bg-brand-tint-blue",
+    accent: "text-accent-blue",
   },
   {
     title: "Author Control",
     description: "You retain full rights to your work and make key creative decisions.",
+    tint: "bg-brand-surface-alt",
+    accent: "text-brand-primary",
   },
   {
     title: "Higher Royalties",
     description: "Keep more of your earnings compared to traditional publishing.",
+    tint: "bg-brand-tint-teal",
+    accent: "text-accent-teal",
   },
   {
     title: "Personalized Support",
     description:
       "Dedicated guidance from our team every step of the way — no impersonal process.",
-  },
-  {
-    title: "Marketing Assistance",
-    description: "Tools and strategies to help promote your book and build your audience.",
+    tint: "bg-brand-tint-rose",
+    accent: "text-accent-rose",
   },
 ];
 
@@ -70,45 +76,62 @@ const process = [
 
 export function BooksBenefits() {
   return (
-    <section className="relative overflow-hidden bg-brand-surface py-24 md:py-32">
-      <div className="pointer-events-none absolute -left-40 top-20 h-[400px] w-[400px] rounded-full bg-brand-tint-blue blur-3xl" />
+    <section className="relative overflow-hidden bg-white py-24 md:py-32">
+      <div className="animate-mesh pointer-events-none absolute -left-40 top-20 h-[420px] w-[420px] rounded-full bg-brand-tint-amber blur-3xl" />
 
       <div className="container-hapi relative">
-        <div className="grid items-center gap-16 lg:grid-cols-2">
-          <Reveal variant="left">
-            <div className="img-zoom relative rounded-[2rem] shadow-[0_24px_64px_rgba(20,24,31,0.16)]">
+        <Reveal>
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-accent-amber">
+              Why Publish With Us
+            </p>
+            <h2 className="font-serif text-4xl leading-tight tracking-tight text-brand-ink md:text-5xl">
+              A Publishing Partner Built for Authors
+            </h2>
+          </div>
+        </Reveal>
+
+        {/* Bento */}
+        <div className="mt-16 grid grid-cols-1 gap-5 md:grid-cols-6">
+          <Reveal variant="scale" className="md:col-span-3 md:row-span-2">
+            <div className="card-lift group relative flex h-full min-h-[400px] flex-col justify-end overflow-hidden rounded-[2rem] border border-brand-line/70">
               <img
                 src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1200&q=80"
-                alt="Stack of open books"
-                className="h-[440px] w-full rounded-[2rem] object-cover"
+                alt="Stack of open books in warm light"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-t from-brand-dark/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/80 via-brand-dark/20 to-transparent" />
+              <div className="relative p-9">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/70">
+                  Marketing Assistance
+                </p>
+                <h3 className="mt-3 max-w-sm font-serif text-3xl leading-snug text-white">
+                  Tools and strategies to promote your book and build your
+                  audience
+                </h3>
+              </div>
             </div>
           </Reveal>
 
-          <div>
-            <Reveal>
-              <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-brand-primary">
-                Why Publish With Us
-              </p>
-              <h2 className="font-serif text-4xl leading-tight tracking-tight text-brand-ink md:text-5xl">
-                A Publishing Partner Built for Authors
-              </h2>
+          {benefits.map((b, i) => (
+            <Reveal
+              key={b.title}
+              delay={(i % 2) * 120}
+              variant={i % 2 === 0 ? "left" : "right"}
+              className="md:col-span-3"
+            >
+              <div
+                className={`card-lift flex h-full flex-col justify-between rounded-[2rem] border border-brand-line/70 p-8 ${b.tint}`}
+              >
+                <p className={`text-xs font-bold uppercase tracking-[0.2em] ${b.accent}`}>
+                  {b.title}
+                </p>
+                <p className="mt-4 font-serif text-xl leading-snug tracking-tight text-brand-ink md:text-2xl">
+                  {b.description}
+                </p>
+              </div>
             </Reveal>
-
-            <div className="mt-10 grid gap-4 sm:grid-cols-2">
-              {benefits.map((b, i) => (
-                <Reveal key={b.title} delay={i * 80} variant="right">
-                  <div className="card-lift h-full rounded-2xl border border-brand-line/70 bg-white p-5">
-                    <h3 className="font-heading text-sm font-bold text-brand-ink">{b.title}</h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-brand-body">
-                      {b.description}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>
@@ -117,11 +140,13 @@ export function BooksBenefits() {
 
 export function BooksProcess() {
   return (
-    <section className="bg-white py-24 md:py-32">
-      <div className="container-hapi">
+    <section className="relative overflow-hidden bg-brand-surface py-24 md:py-32">
+      <div className="animate-mesh-slow pointer-events-none absolute -right-40 top-0 h-[420px] w-[420px] rounded-full bg-brand-tint-amber blur-3xl" />
+
+      <div className="container-hapi relative">
         <Reveal>
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-brand-primary">
+          <div className="max-w-2xl">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-accent-amber">
               Our Publishing Process
             </p>
             <h2 className="font-serif text-4xl leading-tight tracking-tight text-brand-ink md:text-5xl">
@@ -130,17 +155,20 @@ export function BooksProcess() {
           </div>
         </Reveal>
 
-        <div className="mt-16 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Editorial index rows */}
+        <div className="mt-14">
           {process.map((p, i) => (
-            <Reveal key={p.step} delay={(i % 3) * 140} variant="blur">
-              <div className="card-lift group relative h-full overflow-hidden rounded-3xl border border-brand-line/70 bg-white p-8">
-                <span className="font-serif text-5xl text-brand-primary/15 transition-colors duration-500 group-hover:text-brand-primary/30">
+            <Reveal key={p.step} delay={i * 70} variant="left">
+              <div className="group flex flex-col gap-3 border-b border-brand-line py-8 transition-all duration-500 hover:pl-4 md:flex-row md:items-baseline md:gap-10">
+                <span className="shrink-0 font-serif text-4xl text-accent-amber/40 transition-colors duration-500 group-hover:text-accent-amber md:text-5xl">
                   {p.step}
                 </span>
-                <h3 className="mt-3 font-heading text-lg font-bold tracking-tight text-brand-ink">
+                <h3 className="shrink-0 font-serif text-2xl tracking-tight text-brand-ink transition-colors duration-300 group-hover:text-accent-amber md:w-96 md:text-3xl">
                   {p.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-brand-body">{p.description}</p>
+                <p className="max-w-xl text-sm leading-relaxed text-brand-body md:text-base">
+                  {p.description}
+                </p>
               </div>
             </Reveal>
           ))}
@@ -152,8 +180,8 @@ export function BooksProcess() {
 
 export function BooksSubmission() {
   return (
-    <section className="relative overflow-hidden bg-brand-surface py-24 md:py-28">
-      <div className="pointer-events-none absolute -right-40 top-0 h-[400px] w-[400px] rounded-full bg-brand-tint-rose blur-3xl" />
+    <section className="relative overflow-hidden bg-white py-24 md:py-28">
+      <div className="animate-mesh pointer-events-none absolute -right-40 bottom-0 h-[400px] w-[400px] rounded-full bg-brand-tint-rose blur-3xl" />
 
       <div className="container-hapi relative">
         <Reveal variant="scale">
@@ -168,7 +196,7 @@ export function BooksSubmission() {
             </div>
 
             <div className="p-8 md:p-12">
-              <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-brand-primary">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-accent-amber">
                 Submit Your Proposal
               </p>
               <h2 className="font-serif text-3xl tracking-tight text-brand-ink">
@@ -205,7 +233,7 @@ export function BooksSubmission() {
 
               <a
                 href="mailto:HAPIbooks@hapiacademia.com"
-                className="mt-7 inline-block rounded-full bg-brand-primary px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-primary/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-primary-dark"
+                className="btn-shine mt-7 inline-block rounded-full bg-brand-primary px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-primary/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-primary-dark"
               >
                 Submit Your Manuscript
               </a>

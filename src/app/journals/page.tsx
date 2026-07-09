@@ -23,6 +23,7 @@ export default function JournalsPage() {
           imageAlt="Grand library reading hall lined with books"
           accent="blue"
           chip={{ value: "14", label: "Active Journals" }}
+          bandQuote="A global platform for the dissemination of high-quality, peer-reviewed research."
         />
         <JournalsDirectory />
         <Cta />

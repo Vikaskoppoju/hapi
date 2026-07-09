@@ -23,6 +23,7 @@ export default function BooksPage() {
           imageAlt="Open book resting on a stack of hardcovers"
           accent="amber"
           chip={{ value: "4–8 wks", label: "Editorial Response" }}
+          bandQuote="High-quality academic and scholarly books that contribute to research, education, and global knowledge."
         />
         <BooksBenefits />
         <BooksProcess />

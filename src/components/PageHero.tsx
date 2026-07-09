@@ -10,43 +10,73 @@ type PageHeroProps = {
   imageAlt: string;
   accent?: Accent;
   chip?: { value: string; label: string };
+  bandQuote?: string;
 };
 
 const accents: Record<
   Accent,
-  { eyebrow: string; blob: string; chipBg: string; gradient: string }
+  { eyebrow: string; mesh1: string; mesh2: string; gradient: string; dot: string }
 > = {
   violet: {
     eyebrow: "text-brand-primary",
-    blob: "from-brand-surface-alt via-brand-tint-blue to-transparent",
-    chipBg: "bg-brand-primary",
-    gradient: "from-brand-primary via-brand-primary-dark to-brand-primary",
+    mesh1: "bg-brand-surface-alt",
+    mesh2: "bg-brand-tint-rose",
+    gradient: "from-brand-primary via-accent-rose to-brand-primary-dark",
+    dot: "bg-brand-primary",
   },
   blue: {
     eyebrow: "text-accent-blue",
-    blob: "from-brand-tint-blue via-brand-surface-alt to-transparent",
-    chipBg: "bg-accent-blue",
+    mesh1: "bg-brand-tint-blue",
+    mesh2: "bg-brand-surface-alt",
     gradient: "from-accent-blue via-brand-primary to-accent-blue",
+    dot: "bg-accent-blue",
   },
   amber: {
     eyebrow: "text-accent-amber",
-    blob: "from-brand-tint-amber via-brand-tint-rose to-transparent",
-    chipBg: "bg-accent-amber",
-    gradient: "from-accent-amber via-brand-primary to-accent-amber",
+    mesh1: "bg-brand-tint-amber",
+    mesh2: "bg-brand-tint-rose",
+    gradient: "from-accent-amber via-accent-rose to-accent-amber",
+    dot: "bg-accent-amber",
   },
   teal: {
     eyebrow: "text-accent-teal",
-    blob: "from-brand-tint-teal via-brand-tint-blue to-transparent",
-    chipBg: "bg-accent-teal",
-    gradient: "from-accent-teal via-brand-primary to-accent-teal",
+    mesh1: "bg-brand-tint-teal",
+    mesh2: "bg-brand-tint-blue",
+    gradient: "from-accent-teal via-accent-blue to-accent-teal",
+    dot: "bg-accent-teal",
   },
   rose: {
     eyebrow: "text-accent-rose",
-    blob: "from-brand-tint-rose via-brand-surface-alt to-transparent",
-    chipBg: "bg-accent-rose",
+    mesh1: "bg-brand-tint-rose",
+    mesh2: "bg-brand-surface-alt",
     gradient: "from-accent-rose via-brand-primary to-accent-rose",
+    dot: "bg-accent-rose",
   },
 };
+
+function StaggerWords({
+  words,
+  startDelay = 0,
+  wordClassName = "",
+}: {
+  words: string;
+  startDelay?: number;
+  wordClassName?: string;
+}) {
+  return (
+    <>
+      {words.split(" ").map((word, i) => (
+        <span
+          key={`${word}-${i}`}
+          className={`word-in mr-[0.25em] ${wordClassName}`}
+          style={{ "--w": `${startDelay + i * 120}ms` } as React.CSSProperties}
+        >
+          {word}
+        </span>
+      ))}
+    </>
+  );
+}
 
 export default function PageHero({
   eyebrow,
@@ -56,64 +86,72 @@ export default function PageHero({
   imageAlt,
   accent = "violet",
   chip,
+  bandQuote,
 }: PageHeroProps) {
   const a = accents[accent];
 
   return (
     <section className="relative overflow-hidden bg-white">
       <div
-        className={`pointer-events-none absolute -top-32 -left-32 h-[520px] w-[720px] rounded-full bg-gradient-to-br ${a.blob} blur-3xl`}
+        className={`animate-mesh pointer-events-none absolute -top-40 left-[10%] h-[520px] w-[520px] rounded-full ${a.mesh1} blur-3xl`}
+      />
+      <div
+        className={`animate-mesh-slow pointer-events-none absolute -right-32 top-10 h-[440px] w-[440px] rounded-full ${a.mesh2} blur-3xl`}
       />
 
-      <div className="container-hapi relative grid items-center gap-12 py-16 lg:grid-cols-[1.05fr_1fr] lg:py-24">
-        {/* Copy */}
-        <div>
-          <Reveal variant="blur">
-            <p
-              className={`mb-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] ${a.eyebrow}`}
-            >
-              <span className={`h-1.5 w-6 rounded-full ${a.chipBg}`} />
-              {eyebrow}
-            </p>
-          </Reveal>
+      <div className="container-hapi relative flex flex-col items-center py-20 text-center md:py-28">
+        <p
+          className={`word-in mb-7 inline-flex items-center gap-2 rounded-full border border-brand-line bg-white/80 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] shadow-sm backdrop-blur ${a.eyebrow}`}
+          style={{ "--w": "0ms" } as React.CSSProperties}
+        >
+          <span className={`h-1.5 w-1.5 animate-pulse rounded-full ${a.dot}`} />
+          {eyebrow}
+        </p>
 
-          <Reveal delay={120}>
-            <h1 className="font-serif text-5xl leading-[1.05] tracking-tight text-brand-ink md:text-6xl lg:text-7xl">
-              <span
-                className={`animate-gradient-pan bg-gradient-to-r ${a.gradient} bg-clip-text text-transparent`}
-              >
-                {title}
-              </span>
-            </h1>
-          </Reveal>
+        <h1 className="max-w-4xl font-serif text-6xl leading-[1.02] tracking-tight text-brand-ink md:text-7xl lg:text-8xl">
+          <StaggerWords
+            words={title}
+            startDelay={180}
+            wordClassName={`animate-gradient-pan bg-gradient-to-r ${a.gradient} bg-clip-text text-transparent`}
+          />
+        </h1>
 
-          <Reveal delay={240}>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-brand-body">
-              {description}
-            </p>
-          </Reveal>
-        </div>
+        <p
+          className="word-in mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-brand-body md:text-xl"
+          style={{ "--w": "700ms" } as React.CSSProperties}
+        >
+          {description}
+        </p>
+      </div>
 
-        {/* Image */}
-        <Reveal variant="right" delay={200}>
-          <div className="relative">
-            <div className="relative overflow-hidden rounded-[2rem] shadow-[0_28px_72px_rgba(20,24,31,0.2)]">
-              <img
-                src={image}
-                alt={imageAlt}
-                className="animate-kenburns h-[340px] w-full object-cover md:h-[420px]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/40 via-transparent to-transparent" />
-            </div>
+      {/* Cinematic image band */}
+      <div className="container-hapi relative pb-20">
+        <Reveal variant="scale">
+          <div className="relative overflow-hidden rounded-[2.5rem] shadow-[0_36px_90px_rgba(20,24,31,0.22)]">
+            <img
+              src={image}
+              alt={imageAlt}
+              className="animate-kenburns h-[320px] w-full object-cover md:h-[440px]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/70 via-brand-dark/10 to-transparent" />
 
-            {chip && (
-              <div className="animate-float absolute -bottom-6 left-8 rounded-2xl border border-white/50 bg-white/95 px-6 py-4 shadow-xl backdrop-blur-lg">
-                <p className="font-serif text-3xl text-brand-ink">{chip.value}</p>
-                <p className="mt-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-muted">
-                  {chip.label}
+            <div className="absolute bottom-0 left-0 right-0 flex flex-col items-start justify-between gap-6 p-8 md:flex-row md:items-end md:p-10">
+              {bandQuote ? (
+                <p className="max-w-md font-serif text-xl italic leading-snug text-white md:text-2xl">
+                  &ldquo;{bandQuote}&rdquo;
                 </p>
-              </div>
-            )}
+              ) : (
+                <span />
+              )}
+              {chip && (
+                <div className="rounded-2xl border border-white/25 bg-white/10 px-6 py-4 backdrop-blur-lg">
+                  <p className="font-serif text-3xl text-white">{chip.value}</p>
+                  <p className="mt-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-white/70">
+                    {chip.label}
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
         </Reveal>
       </div>
